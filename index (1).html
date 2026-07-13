@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bárbara Gabriela Alcântara | Nutrição Clínica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1B2A41;
+    --navy-deep: #131E30;
+    --cream: #F7F3EC;
+    --cream-soft: #FBF9F5;
+    --sand: #C9A876;
+    --ink: #2C3A4A;
+    --ink-soft: #5A6B7D;
+    --line: rgba(27, 42, 65, 0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .display {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--navy);
+  }
+
+  a { text-decoration: none; color: inherit; }
+
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 32px; }
+  .wrap-narrow { max-width: 760px; margin: 0 auto; padding: 0 32px; }
+
+  .wave-divider { width: 100%; height: 48px; display: block; }
+  .wave-divider path { stroke: var(--sand); stroke-width: 1.5; fill: none; }
+
+  /* HEADER */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(247, 243, 236, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: 1140px; margin: 0 auto; padding: 20px 32px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .logo { font-family: 'Fraunces', serif; font-size: 1.2rem; color: var(--navy); font-weight: 500; }
+  .logo span { color: var(--sand); }
+  nav ul { display: flex; gap: 34px; list-style: none; }
+  nav a { font-size: 0.9rem; color: var(--ink-soft); position: relative; transition: color 0.25s; }
+  nav a:hover { color: var(--navy); }
+  nav a::after {
+    content: ''; position: absolute; left: 0; bottom: -6px; width: 0; height: 1px;
+    background: var(--sand); transition: width 0.3s ease;
+  }
+  nav a:hover::after { width: 100%; }
+  .nav-cta {
+    background: var(--navy); color: var(--cream) !important; padding: 10px 24px;
+    border-radius: 2px; font-size: 0.86rem; transition: background 0.3s;
+  }
+  .nav-cta:hover { background: var(--navy-deep); }
+  .menu-toggle { display: none; background: none; border: none; cursor: pointer; }
+  .menu-toggle span, .menu-toggle span::before, .menu-toggle span::after {
+    display: block; width: 22px; height: 1.5px; background: var(--navy); position: relative; transition: 0.3s;
+  }
+  .menu-toggle span::before, .menu-toggle span::after { content: ''; position: absolute; }
+  .menu-toggle span::before { top: -7px; }
+  .menu-toggle span::after { top: 7px; }
+
+  /* HERO */
+  .hero {
+    min-height: 92vh; display: flex; align-items: center; position: relative;
+    padding-top: 110px; background: var(--cream); overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -10%; right: -15%; width: 60%; height: 120%;
+    background: radial-gradient(ellipse at center, rgba(201,168,118,0.10) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 64px; align-items: center; width: 100%; }
+  .eyebrow {
+    font-size: 0.76rem; letter-spacing: 0.13em; text-transform: uppercase; color: var(--sand);
+    font-weight: 600; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
+  }
+  .eyebrow::before { content: ''; width: 26px; height: 1px; background: var(--sand); }
+  .hero h1 { font-size: clamp(2.2rem, 3.8vw, 3.3rem); line-height: 1.12; margin-bottom: 24px; }
+  .hero h1 em { font-style: italic; color: var(--sand); font-weight: 400; }
+  .hero p.lead { font-size: 1.05rem; color: var(--ink-soft); max-width: 460px; margin-bottom: 34px; }
+  .hero-actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--navy); color: var(--cream); padding: 15px 30px; border-radius: 2px;
+    font-size: 0.9rem; font-weight: 500; transition: background 0.3s, transform 0.3s; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--navy-deep); transform: translateY(-2px); }
+  .btn-ghost {
+    color: var(--navy); font-size: 0.9rem; font-weight: 500; border-bottom: 1px solid var(--navy);
+    padding-bottom: 4px; transition: opacity 0.3s;
+  }
+  .btn-ghost:hover { opacity: 0.6; }
+
+  .hero-visual { position: relative; aspect-ratio: 4/5; background: var(--navy); border-radius: 2px; overflow: hidden; }
+  .hero-visual img { width: 100%; height: 100%; object-fit: cover; opacity: 0.94; }
+  .hero-stat-card {
+    position: absolute; bottom: -26px; left: -26px; background: var(--cream-soft);
+    border: 1px solid var(--line); padding: 20px 24px; border-radius: 2px; box-shadow: 0 20px 40px rgba(27,42,65,0.12);
+    max-width: 200px;
+  }
+  .hero-stat-card .titulo { font-family: 'Fraunces', serif; font-size: 1rem; color: var(--navy); line-height: 1.3; }
+  .hero-stat-card .label { font-size: 0.74rem; color: var(--ink-soft); margin-top: 4px; }
+
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  section { padding: 110px 0; position: relative; }
+
+  .section-head { text-align: center; max-width: 620px; margin: 0 auto 60px; }
+  .section-head .eyebrow { justify-content: center; }
+  .section-head .eyebrow::before { display: none; }
+  .section-head h2 { font-size: clamp(1.8rem, 2.8vw, 2.4rem); }
+  .section-head p { color: var(--ink-soft); margin-top: 14px; font-size: 1rem; }
+
+  /* SOBRE */
+  .sobre { background: var(--cream-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .sobre-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 68px; align-items: start; }
+  .sobre-img { position: relative; aspect-ratio: 3/4; border-radius: 2px; overflow: hidden; position: sticky; top: 120px; }
+  .sobre-img img { width: 100%; height: 100%; object-fit: cover; }
+  .sobre-text h2 { margin-bottom: 6px; font-size: clamp(1.7rem, 2.6vw, 2.1rem); }
+  .sobre-text .cargo { color: var(--sand); font-size: 0.9rem; font-weight: 600; margin-bottom: 22px; }
+  .sobre-text p { color: var(--ink-soft); margin-bottom: 16px; }
+
+  .formacao-lista { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--line); }
+  .formacao-item { display: flex; gap: 16px; margin-bottom: 18px; align-items: flex-start; }
+  .formacao-item .marcador { width: 6px; height: 6px; border-radius: 50%; background: var(--sand); margin-top: 8px; flex-shrink: 0; }
+  .formacao-item .ano { font-size: 0.78rem; color: var(--sand); font-weight: 600; min-width: 50px; }
+  .formacao-item .texto-formacao { font-size: 0.93rem; color: var(--ink); }
+  .formacao-item .texto-formacao .sub { color: var(--ink-soft); font-size: 0.85rem; display: block; margin-top: 2px; }
+
+  /* COMO FUNCIONA / PROCESSO */
+  .processo-lista { display: flex; flex-direction: column; gap: 0; }
+  .processo-item {
+    display: grid; grid-template-columns: 70px 1fr; gap: 32px; padding: 36px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .processo-item:first-child { padding-top: 0; }
+  .processo-item:last-child { border-bottom: none; }
+  .processo-fase { font-family: 'Fraunces', serif; font-size: 0.85rem; color: var(--sand); padding-top: 4px; }
+  .processo-conteudo h3 { font-size: 1.15rem; margin-bottom: 10px; }
+  .processo-conteudo p { color: var(--ink-soft); font-size: 0.95rem; max-width: 580px; }
+
+  /* MODALIDADES (presencial/online) */
+  .modalidades-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .modalidade-card {
+    background: var(--cream-soft); border: 1px solid var(--line); border-radius: 2px;
+    padding: 40px; transition: border-color 0.3s;
+  }
+  .modalidade-card:hover { border-color: var(--sand); }
+  .modalidade-tag {
+    display: inline-block; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--navy); background: rgba(201,168,118,0.18); padding: 5px 12px; border-radius: 20px;
+    font-weight: 600; margin-bottom: 18px;
+  }
+  .modalidade-card h3 { font-size: 1.3rem; margin-bottom: 12px; }
+  .modalidade-card > p { color: var(--ink-soft); font-size: 0.93rem; margin-bottom: 24px; }
+  .modalidade-inclui { list-style: none; }
+  .modalidade-inclui li {
+    display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; color: var(--ink);
+    margin-bottom: 12px; padding-left: 0;
+  }
+  .modalidade-inclui li .check { color: var(--sand); font-size: 0.95rem; flex-shrink: 0; margin-top: 1px; }
+
+  /* FOCO EMAGRECIMENTO */
+  .foco-section { background: var(--navy); color: var(--cream); }
+  .foco-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .foco-text .eyebrow { color: var(--sand); }
+  .foco-text h2 { color: var(--cream); font-size: clamp(1.7rem, 2.6vw, 2.2rem); margin-bottom: 20px; }
+  .foco-text p { color: rgba(247,243,236,0.75); margin-bottom: 16px; font-size: 0.97rem; }
+  .foco-lista { margin-top: 26px; display: flex; flex-direction: column; gap: 16px; }
+  .foco-lista-item { display: flex; gap: 14px; align-items: flex-start; }
+  .foco-lista-item .check { color: var(--sand); flex-shrink: 0; margin-top: 2px; }
+  .foco-lista-item span.txt { font-size: 0.93rem; color: rgba(247,243,236,0.88); }
+  .foco-img { aspect-ratio: 4/5; border-radius: 2px; overflow: hidden; }
+  .foco-img img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* DEPOIMENTOS */
+  .depoimentos { background: var(--cream-soft); }
+  .depo-track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .depo-card { background: var(--cream); border: 1px solid var(--line); padding: 34px 30px; border-radius: 2px; }
+  .depo-quote-mark { font-family: 'Fraunces', serif; font-size: 2.4rem; color: var(--sand); line-height: 1; display: block; margin-bottom: 10px; }
+  .depo-card p.texto { font-size: 0.93rem; color: var(--ink); margin-bottom: 22px; font-style: italic; }
+  .depo-autor { display: flex; align-items: center; gap: 14px; }
+  .depo-avatar {
+    width: 40px; height: 40px; border-radius: 50%; background: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', serif; color: var(--cream); font-size: 0.9rem; flex-shrink: 0;
+  }
+  .depo-autor .nome { font-size: 0.88rem; font-weight: 600; color: var(--navy); }
+  .depo-autor .meta { font-size: 0.76rem; color: var(--ink-soft); }
+
+  /* FAQ */
+  .faq-lista { display: flex; flex-direction: column; }
+  .faq-item { border-bottom: 1px solid var(--line); }
+  .faq-item:first-child { border-top: 1px solid var(--line); }
+  .faq-pergunta {
+    width: 100%; background: none; border: none; text-align: left; cursor: pointer;
+    padding: 24px 0; display: flex; justify-content: space-between; align-items: center; gap: 20px;
+  }
+  .faq-pergunta h3 { font-size: 1rem; font-family: 'Inter', sans-serif; font-weight: 500; color: var(--navy); }
+  .faq-icone {
+    width: 22px; height: 22px; flex-shrink: 0; position: relative; transition: transform 0.3s;
+  }
+  .faq-icone::before, .faq-icone::after {
+    content: ''; position: absolute; background: var(--sand); transition: opacity 0.2s;
+  }
+  .faq-icone::before { width: 100%; height: 1.4px; top: 50%; left: 0; transform: translateY(-50%); }
+  .faq-icone::after { width: 1.4px; height: 100%; left: 50%; top: 0; transform: translateX(-50%); }
+  .faq-item.aberto .faq-icone::after { opacity: 0; }
+  .faq-resposta { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+  .faq-resposta-inner { padding-bottom: 24px; color: var(--ink-soft); font-size: 0.93rem; max-width: 640px; }
+
+  /* CONTATO */
+  .contato-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 68px; }
+  .contato-info h2 { font-size: clamp(1.7rem, 2.6vw, 2.1rem); margin-bottom: 18px; }
+  .contato-info p { color: var(--ink-soft); margin-bottom: 34px; max-width: 420px; }
+  .contato-item { display: flex; gap: 16px; margin-bottom: 24px; align-items: flex-start; }
+  .contato-item .ico {
+    width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .contato-item .titulo { font-weight: 600; font-size: 0.9rem; margin-bottom: 2px; }
+  .contato-item .valor { color: var(--ink-soft); font-size: 0.88rem; }
+
+  .form-card { background: var(--cream-soft); border: 1px solid var(--line); padding: 44px; border-radius: 2px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 0.8rem; color: var(--ink-soft); margin-bottom: 7px; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; border: none; border-bottom: 1px solid var(--line); background: transparent;
+    padding: 9px 0; font-family: 'Inter', sans-serif; font-size: 0.93rem; color: var(--navy); transition: border-color 0.3s;
+  }
+  .form-group select { cursor: pointer; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--sand); }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+  .form-submit {
+    width: 100%; background: var(--navy); color: var(--cream); border: none; padding: 15px;
+    font-size: 0.9rem; font-weight: 500; border-radius: 2px; cursor: pointer; transition: background 0.3s; margin-top: 6px;
+  }
+  .form-submit:hover { background: var(--navy-deep); }
+  .form-note { font-size: 0.76rem; color: var(--ink-soft); margin-top: 13px; text-align: center; }
+
+  footer { background: var(--navy-deep); color: rgba(247,243,236,0.6); padding: 44px 0 30px; font-size: 0.84rem; }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  .footer-inner .logo { color: var(--cream); font-size: 1.05rem; }
+  footer .disclaimer { margin-top: 18px; padding-top: 18px; border-top: 1px solid rgba(247,243,236,0.1); font-size: 0.75rem; line-height: 1.7; }
+
+  @media (max-width: 860px) {
+    nav ul, .nav-cta { display: none; }
+    .menu-toggle { display: block; }
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-visual { max-width: 320px; margin: 0 auto; }
+    .hero-stat-card { left: 50%; transform: translateX(-50%); bottom: -22px; }
+    .sobre-grid, .contato-grid, .modalidades-grid, .foco-grid { grid-template-columns: 1fr; gap: 42px; }
+    .sobre-img { position: static; max-width: 320px; margin: 0 auto; }
+    .depo-track { grid-template-columns: 1fr; }
+    .processo-item { grid-template-columns: 1fr; gap: 8px; }
+    .form-row { grid-template-columns: 1fr; }
+    section { padding: 70px 0; }
+    .wrap, .wrap-narrow { padding: 0 22px; }
+    .foco-img { order: -1; max-width: 280px; margin: 0 auto; }
+  }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  :focus-visible { outline: 2px solid var(--sand); outline-offset: 3px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <a href="#" class="logo">Bárbara<span>.</span>Alcântara</a>
+    <nav>
+      <ul>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#processo">Como funciona</a></li>
+        <li><a href="#atendimento">Atendimento</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#faq">Dúvidas</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+    <a href="#contato" class="nav-cta">Agendar consulta</a>
+    <button class="menu-toggle" aria-label="Abrir menu"><span></span></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <div class="eyebrow">Nutrição Clínica</div>
+      <h1>Um cuidado nutricional<br>pensado <em>para você</em>,<br>não para uma média.</h1>
+      <p class="lead">Atendimento individualizado, presencial em Goiânia ou online, com foco em emagrecimento saudável e sustentável — sem dietas restritivas ou genéricas.</p>
+      <div class="hero-actions">
+        <a href="#contato" class="btn-primary">Agendar consulta</a>
+        <a href="#sobre" class="btn-ghost">Conhecer meu trabalho</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?q=80&w=800&auto=format&fit=crop" alt="Consulta nutricional">
+      <div class="hero-stat-card">
+        <div class="titulo">Formação UFG</div>
+        <div class="label">Graduação e mestrado em Nutrição</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="wave-divider" viewBox="0 0 1140 48" preserveAspectRatio="none">
+  <path d="M0,24 Q 285,4 570,24 T 1140,24" />
+</svg>
+
+<section class="sobre" id="sobre">
+  <div class="wrap sobre-grid">
+    <div class="sobre-img reveal">
+      <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=700&auto=format&fit=crop" alt="Retrato profissional">
+    </div>
+    <div class="sobre-text reveal">
+      <div class="eyebrow">Sobre mim</div>
+      <h2>Bárbara Gabriela Alcântara</h2>
+      <div class="cargo">Nutricionista — CRN-1 [número de registro]</div>
+      <p>Sou nutricionista formada pela Universidade Federal de Goiás (UFG) e atualmente mestranda pelo Programa de Pós-Graduação em Nutrição e Saúde, também pela UFG. Essa formação contínua é o que sustenta minha prática clínica: cada orientação que ofereço é baseada em evidência científica atualizada, não em fórmulas prontas ou tendências.</p>
+      <p>Atendo principalmente mulheres com foco em emagrecimento saudável, mas meu consultório recebe pacientes com os mais diversos objetivos nutricionais. Acredito que todo plano alimentar precisa caber na vida real de quem o segue — não o contrário.</p>
+      <p>Meu papel não é impor restrições, e sim construir, junto com você, uma relação mais tranquila e duradoura com a comida.</p>
+
+      <div class="formacao-lista">
+        <div class="formacao-item">
+          <div class="marcador"></div>
+          <div class="ano">Atual</div>
+          <div class="texto-formacao">
+            Mestranda em Nutrição e Saúde
+            <span class="sub">Programa de Pós-Graduação em Nutrição e Saúde — UFG</span>
+          </div>
+        </div>
+        <div class="formacao-item">
+          <div class="marcador"></div>
+          <div class="ano">Graduação</div>
+          <div class="texto-formacao">
+            Bacharelado em Nutrição
+            <span class="sub">Universidade Federal de Goiás (UFG)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="processo" id="processo">
+  <div class="wrap-narrow">
+    <div class="section-head reveal">
+      <div class="eyebrow">Como funciona</div>
+      <h2>O caminho do atendimento</h2>
+      <p>Cada etapa existe por um motivo: entender você antes de propor qualquer mudança.</p>
+    </div>
+    <div class="processo-lista reveal">
+      <div class="processo-item">
+        <div class="processo-fase">Antes</div>
+        <div class="processo-conteudo">
+          <h3>Anamnese completa</h3>
+          <p>Na primeira consulta, faço um levantamento detalhado do seu histórico de saúde, rotina alimentar, exames recentes (quando houver), uso de medicamentos, qualidade do sono e nível de atividade física. É a partir daqui que tudo se constrói.</p>
+        </div>
+      </div>
+      <div class="processo-item">
+        <div class="processo-fase">Avaliação</div>
+        <div class="processo-conteudo">
+          <h3>Avaliação antropométrica e corporal</h3>
+          <p>Medidas de composição corporal e indicadores físicos relevantes para acompanhar sua evolução de forma objetiva — sempre com sensibilidade e sem julgamento sobre o ponto de partida.</p>
+        </div>
+      </div>
+      <div class="processo-item">
+        <div class="processo-fase">Plano</div>
+        <div class="processo-conteudo">
+          <h3>Plano alimentar individualizado</h3>
+          <p>Construo o plano com base na sua realidade: preferências, orçamento, rotina de trabalho, restrições alimentares e objetivos. Nada de cardápios genéricos copiados de paciente para paciente.</p>
+        </div>
+      </div>
+      <div class="processo-item">
+        <div class="processo-fase">Acompanhamento</div>
+        <div class="processo-conteudo">
+          <h3>Retornos e ajustes contínuos</h3>
+          <p>Nas consultas de retorno, reavaliamos o que está funcionando e o que precisa mudar. O plano é uma ferramenta viva, ajustada à medida que sua rotina e seu corpo respondem ao processo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="atendimento" id="atendimento">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Modalidades de atendimento</div>
+      <h2>Presencial ou online — você escolhe</h2>
+      <p>O acompanhamento é igualmente completo nas duas modalidades. A diferença está só no formato.</p>
+    </div>
+    <div class="modalidades-grid reveal">
+      <div class="modalidade-card">
+        <span class="modalidade-tag">Presencial</span>
+        <h3>Consultório em Goiânia</h3>
+        <p>Indicado para quem prefere o contato direto e a possibilidade de avaliação física completa no mesmo ambiente.</p>
+        <ul class="modalidade-inclui">
+          <li><span class="check">—</span> Anamnese e avaliação antropométrica presencial</li>
+          <li><span class="check">—</span> Bioimpedância para avaliação de composição corporal</li>
+          <li><span class="check">—</span> Plano alimentar entregue impresso e por e-mail</li>
+          <li><span class="check">—</span> Retornos presenciais ou online, à sua escolha</li>
+          <li><span class="check">—</span> Material de apoio (receitas, listas de substituição)</li>
+        </ul>
+      </div>
+      <div class="modalidade-card">
+        <span class="modalidade-tag">Online</span>
+        <h3>Consulta por videochamada</h3>
+        <p>Para quem está em outra cidade ou prefere a flexibilidade de horário sem deslocamento, com a mesma profundidade clínica.</p>
+        <ul class="modalidade-inclui">
+          <li><span class="check">—</span> Anamnese completa por videochamada</li>
+          <li><span class="check">—</span> Avaliação corporal por medidas autorrelatadas e fotos (quando aplicável)</li>
+          <li><span class="check">—</span> Plano alimentar enviado em PDF</li>
+          <li><span class="check">—</span> Acompanhamento por WhatsApp entre as consultas</li>
+          <li><span class="check">—</span> Flexibilidade total de horário</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="foco-section">
+  <div class="wrap foco-grid">
+    <div class="foco-img reveal">
+      <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?q=80&w=700&auto=format&fit=crop" alt="Alimentação saudável">
+    </div>
+    <div class="foco-text reveal">
+      <div class="eyebrow">Foco em emagrecimento feminino</div>
+      <h2>Um olhar atento às particularidades do corpo da mulher</h2>
+      <p>Boa parte do meu atendimento é dedicada a mulheres que buscam emagrecer de forma saudável, considerando fatores que muitas vezes são ignorados em planos genéricos: ciclo hormonal, fases da vida (como pós-parto e climatério), histórico de dietas restritivas anteriores e relação emocional com a comida.</p>
+      <div class="foco-lista">
+        <div class="foco-lista-item">
+          <span class="check">—</span>
+          <span class="txt">Estratégias alimentares ajustadas ao ciclo hormonal</span>
+        </div>
+        <div class="foco-lista-item">
+          <span class="check">—</span>
+          <span class="txt">Atenção a sinais de compulsão alimentar e restrição excessiva</span>
+        </div>
+        <div class="foco-lista-item">
+          <span class="check">—</span>
+          <span class="txt">Construção de hábitos sustentáveis, não dietas temporárias</span>
+        </div>
+        <div class="foco-lista-item">
+          <span class="check">—</span>
+          <span class="txt">Também atendo homens e outros objetivos nutricionais em geral</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="depoimentos" id="depoimentos">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Depoimentos</div>
+      <h2>O que dizem as pacientes</h2>
+      <p>Histórias reais de quem percorreu esse processo. <em style="font-size:0.85rem">(exemplos — substitua por depoimentos reais)</em></p>
+    </div>
+    <div class="depo-track reveal">
+      <div class="depo-card">
+        <span class="depo-quote-mark">"</span>
+        <p class="texto">Pela primeira vez senti que o plano alimentar levava em conta minha rotina real, não uma vida ideal que eu nunca teria.</p>
+        <div class="depo-autor">
+          <div class="depo-avatar">M</div>
+          <div><div class="nome">Mariana T.</div><div class="meta">Acompanhamento online</div></div>
+        </div>
+      </div>
+      <div class="depo-card">
+        <span class="depo-quote-mark">"</span>
+        <p class="texto">Consegui emagrecer sem aquela sensação de estar sempre privada de algo. O acompanhamento próximo fez toda a diferença.</p>
+        <div class="depo-autor">
+          <div class="depo-avatar">J</div>
+          <div><div class="nome">Juliana R.</div><div class="meta">Acompanhamento presencial</div></div>
+        </div>
+      </div>
+      <div class="depo-card">
+        <span class="depo-quote-mark">"</span>
+        <p class="texto">Atendimento atencioso, sem julgamento sobre meu histórico de dietas anteriores. Me senti ouvida desde a primeira consulta.</p>
+        <div class="depo-autor">
+          <div class="depo-avatar">C</div>
+          <div><div class="nome">Camila S.</div><div class="meta">Acompanhamento online</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap-narrow">
+    <div class="section-head reveal">
+      <div class="eyebrow">Dúvidas frequentes</div>
+      <h2>Antes de agendar</h2>
+    </div>
+    <div class="faq-lista reveal">
+      <div class="faq-item">
+        <button class="faq-pergunta" onclick="toggleFaq(this)">
+          <h3>Quantas consultas de retorno são necessárias?</h3>
+          <span class="faq-icone"></span>
+        </button>
+        <div class="faq-resposta"><div class="faq-resposta-inner">Varia de pessoa para pessoa, mas o retorno costuma ocorrer mensalmente nos primeiros meses, para ajustar o plano conforme sua resposta ao processo. Definimos juntas a frequência ideal na primeira consulta.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-pergunta" onclick="toggleFaq(this)">
+          <h3>Preciso levar exames para a primeira consulta?</h3>
+          <span class="faq-icone"></span>
+        </button>
+        <div class="faq-resposta"><div class="faq-resposta-inner">Se você já tiver exames recentes (até 6 meses), é muito útil trazê-los. Caso não tenha, não há problema — podemos seguir com a avaliação e, se necessário, solicitar exames complementares.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-pergunta" onclick="toggleFaq(this)">
+          <h3>O atendimento online tem a mesma qualidade do presencial?</h3>
+          <span class="faq-icone"></span>
+        </button>
+        <div class="faq-resposta"><div class="faq-resposta-inner">Sim. A profundidade da anamnese e do acompanhamento é a mesma — o que muda é a forma de avaliação física, que no online é feita por medidas e, quando necessário, fotos de evolução enviadas por você.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-pergunta" onclick="toggleFaq(this)">
+          <h3>Vocês trabalham com planos restritivos ou "dietas da moda"?</h3>
+          <span class="faq-icone"></span>
+        </button>
+        <div class="faq-resposta"><div class="faq-resposta-inner">Não. Meu trabalho é baseado em evidência científica e na construção de hábitos sustentáveis. Não prescrevo protocolos extremos ou dietas restritivas que não podem ser mantidas a longo prazo.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-pergunta" onclick="toggleFaq(this)">
+          <h3>Atendem apenas mulheres?</h3>
+          <span class="faq-icone"></span>
+        </button>
+        <div class="faq-resposta"><div class="faq-resposta-inner">Não. Meu foco principal é em emagrecimento feminino, mas atendo homens e pacientes com outros objetivos nutricionais, como ganho de massa muscular, saúde digestiva e acompanhamento clínico geral.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contato" id="contato">
+  <div class="wrap contato-grid">
+    <div class="contato-info reveal">
+      <div class="eyebrow">Contato</div>
+      <h2>Vamos conversar</h2>
+      <p>Preencha o formulário ou entre em contato diretamente. Retorno em até 24h úteis.</p>
+
+      <div class="contato-item">
+        <div class="ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M3 5h18v14H3V5z" stroke="#1B2A41" stroke-width="1.4"/><path d="M3 6l9 7 9-7" stroke="#1B2A41" stroke-width="1.4"/></svg></div>
+        <div><div class="titulo">E-mail</div><div class="valor">contato@barbaraalcantara.com.br</div></div>
+      </div>
+      <div class="contato-item">
+        <div class="ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M6 3h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2C10 21 3 14 3 5a2 2 0 012-2z" stroke="#1B2A41" stroke-width="1.4"/></svg></div>
+        <div><div class="titulo">WhatsApp</div><div class="valor">(62) 9 9999-0000</div></div>
+      </div>
+      <div class="contato-item">
+        <div class="ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-7.5 7-12a7 7 0 10-14 0c0 4.5 7 12 7 12z" stroke="#1B2A41" stroke-width="1.4"/><circle cx="12" cy="9" r="2.4" stroke="#1B2A41" stroke-width="1.4"/></svg></div>
+        <div><div class="titulo">Consultório</div><div class="valor">Goiânia, GO — endereço sob consulta</div></div>
+      </div>
+    </div>
+
+    <form class="form-card reveal" onsubmit="event.preventDefault(); document.getElementById('form-feedback').textContent='Mensagem enviada! Retornaremos em breve.';">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="nome">Nome completo</label>
+          <input id="nome" type="text" required placeholder="Seu nome">
+        </div>
+        <div class="form-group">
+          <label for="telefone">Telefone / WhatsApp</label>
+          <input id="telefone" type="tel" required placeholder="(00) 00000-0000">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="email">E-mail</label>
+        <input id="email" type="email" required placeholder="seu@email.com">
+      </div>
+      <div class="form-group">
+        <label for="modalidade">Modalidade de preferência</label>
+        <select id="modalidade">
+          <option>Presencial — Goiânia</option>
+          <option>Online</option>
+          <option>Ainda não decidi</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="mensagem">Como posso ajudar?</label>
+        <textarea id="mensagem" required placeholder="Conte um pouco sobre o que você busca..."></textarea>
+      </div>
+      <button type="submit" class="form-submit">Enviar mensagem</button>
+      <p class="form-note" id="form-feedback">Seus dados estão seguros e não serão compartilhados.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <a href="#" class="logo">Bárbara<span style="color:#C9A876">.</span>Alcântara</a>
+      <div>© 2026 Bárbara Gabriela Alcântara. Todos os direitos reservados.</div>
+    </div>
+    <div class="disclaimer">
+      CRN-1 [número de registro] — Nutricionista. Este site tem caráter informativo e não substitui consulta presencial. Os resultados de atendimentos nutricionais variam conforme cada paciente.
+    </div>
+  </div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  const toggle = document.querySelector('.menu-toggle');
+  const navUl = document.querySelector('nav ul');
+  toggle.addEventListener('click', () => {
+    const isOpen = navUl.style.display === 'flex';
+    if (isOpen) {
+      navUl.style.display = 'none';
+    } else {
+      navUl.style.cssText = 'display:flex; flex-direction:column; position:absolute; top:100%; left:0; right:0; background:#F7F3EC; padding:24px 32px; gap:20px; border-bottom:1px solid rgba(27,42,65,0.12);';
+    }
+  });
+
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const resposta = item.querySelector('.faq-resposta');
+    const aberto = item.classList.contains('aberto');
+    document.querySelectorAll('.faq-item.aberto').forEach(el => {
+      el.classList.remove('aberto');
+      el.querySelector('.faq-resposta').style.maxHeight = null;
+    });
+    if (!aberto) {
+      item.classList.add('aberto');
+      resposta.style.maxHeight = resposta.scrollHeight + 'px';
+    }
+  }
+</script>
+
+</body>
+</html>
